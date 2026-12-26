@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ชื่อผลงานของคุณ</title>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#071826;color:#fff;font-family:Kanit,sans-serif}
+.ticker{overflow:hidden;white-space:nowrap;background:linear-gradient(90deg,#4ff0b7,#4cc9f0);color:#062033;padding:8px 0}
+.ticker div{display:inline-block;animation:run 18s linear infinite}
+.ticker span{padding:0 28px}
+@keyframes run{to{transform:translateX(-50%)}}
+main{display:flex;flex-wrap:wrap;gap:40px;max-width:1100px;margin:auto;padding:56px 24px;align-items:center;justify-content:center}
+section{flex:1 1 420px}
+h1{font-size:clamp(36px,6vw,64px);line-height:1.25;margin:0 0 16px}
+h1 small{display:block;font-size:1em;color:#4fe3d0}
+p{color:#b8cbd9;font-size:19px}
+.btn{display:inline-block;background:#4ff0b7;color:#062033;padding:14px 32px;border-radius:10px;font-weight:700;text-decoration:none;font-size:20px}
+.cover{width:260px;height:360px;border-radius:14px;background:#fff;color:#0a4ea3;display:grid;place-items:center;text-align:center;font-size:44px;font-weight:700;box-shadow:0 0 0 40px #ffffff0d,0 0 0 90px #ffffff08;animation:float 4s ease-in-out infinite;margin:40px}
+@keyframes float{50%{transform:translateY(-16px) rotate(2deg)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<div class="ticker" id="ticker"></div>
+<main>
+  <section>
+    <h1>ใช้ ESP32 ให้คล่อง <small>ทีละขั้นตอน</small></h1>
+    <p>เริ่มจากทำให้ LED ดวงแรกกะพริบ ไปจนถึงงาน IoT (แก้ข้อความตรงนี้เป็นของคุณ)</p>
+    <a class="btn" href="https://forms.gle/YOUR-FORM">สนใจรับคู่มือ</a>
+  </section>
+  <div class="cover">ESP32<br>คู่มือ</div>
+  <!-- ใช้รูปปกจริง: แทนบรรทัดบนด้วย <img class="cover" src="cover.png" alt="ปกคู่มือ"> -->
+</main>
+<script>
+const items = ['เรียนตามลำดับ', 'มีมินิโปรเจกต์', 'อ่านได้ทุกอุปกรณ์'];
+const one = items.map(t => `<span>${t}</span>`).join('').repeat(4);
+document.getElementById('ticker').innerHTML = `<div>${one}${one}</div>`;
+</script>
+</body>
+</html>
